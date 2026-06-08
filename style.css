@@ -1,0 +1,864 @@
+/* ==========================================================================
+   1. VARIÁVEIS E RESET (CONFIGURAÇÕES GERAIS)
+   ========================================================================== */
+:root {
+    /* Paleta de Cores "Chefe Pobre" */
+    --cor-texto: #40513b;        /* Verde Escuro (Textos e Bordas) */
+    --cor-fundo-header: #edf1d6; /* Bege Esverdeado (Header e Cards) */
+    --cor-fundo-body: #fafafa;   /* Off-white (Papel de fundo) */
+    --cor-fundo-footer: #40513b; /* Rodapé Escuro */
+    --cor-texto-footer: #edf1d6; /* Texto do Rodapé */
+    
+    /* Cores de Ação Hover e Active */
+    --cor-botao-receita: #eebc4e; /* Amarelo Mostarda (Destaque) */
+    --cor-botao-login: #9dc08b;   /* Verde Médio (Secundário) */
+    --cor-hover: #609966;         /* Verde Hover */
+    
+    /* Fontes para o site */
+    --fonte-titulo: 'Barriecito', cursive;   /* Logo */
+    --fonte-receita: 'Amatic SC', cursive;   /* Títulos das Receitas */
+    --fonte-corpo: 'Nunito', sans-serif;     /* Textos longos */
+}
+/* Reset */
+* {
+    box-sizing: border-box; 
+}
+/* O Flexno HTML serve apenas para centralizar o BODY na página.*/
+html {
+    background-color: #d8dec0;
+    display: flex; 
+    justify-content: center; 
+    min-height: 100vh; 
+    width: 100%; 
+}
+body {
+    background-color: var(--cor-fundo-body);
+    font-family: var(--fonte-corpo);
+    color: var(--cor-texto);    
+    width: 70%;        /* O site ocupa 70% da tela no PC, deixando barras laterais disponíveis */
+    margin: 0 auto;
+    padding: 0;    
+    /* Sombra para dar o efeito de folha flutuando */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);    
+    /* Configuração para o Rodapé sempre ficar no final (Sticky Footer) */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+main {
+    flex: 1; /* Faz o conteúdo crescer e empurrar o footer */
+}
+.container {
+    width: 100%;
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+/* 2. TIPOGRAFIA GLOBAL */
+h1, h2, h3 {
+    font-family: var(--fonte-receita);
+    color: var(--cor-texto); 
+    font-weight: normal; 
+}
+main h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #ccc;
+    padding-bottom: 10px;
+}
+main h2 {
+    font-size: 2rem;
+    color: var(--cor-botao-receita);
+    margin-top: 30px;
+}
+/* CABEÇALHO (HEADER) E NAVEGAÇÃO */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background-color: var(--cor-fundo-header);
+    border-bottom: 3px solid var(--cor-texto);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 15px; }
+.logo-img { 
+    width: 60px; 
+    height: auto; }
+.titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 2.2rem;
+    color: var(--cor-texto);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+.menu-principal ul { 
+    display: flex; 
+    list-style: none; 
+    padding: 0;
+    margin: 0;
+    gap: 20px; 
+}
+.menu-principal a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.menu-principal a:hover { 
+    color: var(--cor-hover);
+    text-decoration: underline; 
+}
+.acoes-header { 
+    display: flex; 
+    align-items: center;
+    gap: 20px; 
+}
+.redes-sociais { 
+    display: flex;
+    gap: 10px; 
+}
+.redes-sociais a { 
+    color: var(--cor-texto);
+    font-size: 1.5rem; 
+    transition: transform 0.2s; 
+} 
+.redes-sociais a:hover { 
+    transform: scale(1.2); 
+    color: var(--cor-botao-receita); 
+}
+
+/* BOTÕES GLOBAIS */
+.botoes { 
+    display: flex;
+    gap: 10px; }
+.btn {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background 0.3s, transform 0.2s;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+.btn-login { 
+    border: 2px solid var(--cor-texto);
+    color: var(--cor-texto);
+    }
+.btn-login:hover { 
+    background-color: var(--cor-texto);
+    color: #fff;
+}
+.btn-receita { 
+    background-color: var(--cor-botao-receita); 
+    color: var(--cor-texto); 
+    box-shadow: 2px 2px 0px var(--cor-texto);
+}
+.btn-receita:hover {
+    background-color: #d4a63e;
+    transform: translateY(-2px); 
+}
+.btn-full { 
+    width: 100%; 
+    margin-top: 10px; 
+    font-size: 1.2rem; 
+}
+/* FORMULÁRIOS (LOGIN, CONTATO, CADASTRO) */
+.container-centralizado {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;   
+}
+.form-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    text-align: center;
+}
+.form-largo { max-width: 800px; } /* Usado no envio de receita */
+.formulario-padrao {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; margin-top: 20px;
+    text-align: left;
+}
+.campo label {    
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 1.1rem; }
+.campo input, .campo textarea, .campo select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-family: var(--fonte-corpo);
+    font-size: 1rem;
+}
+.campo input:focus {
+    border-color: var(--cor-botao-receita);
+    outline: none; 
+}
+fieldset {
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background-color: #fcfcfc;
+}
+legend {
+    font-family: var(--fonte-receita);
+    font-size: 1.9rem; color: var(--cor-botao-receita);
+    padding: 0 10px;
+    font-weight: bold;
+}
+/* Layout de Colunas em Formulários */
+.duas-colunas {
+    display: flex;
+    gap: 20px; 
+}
+.duas-colunas .campo { flex: 1; }
+.linha-ingrediente { 
+    display: grid; 
+    grid-template-columns: 2fr 1fr 1fr; 
+    gap: 10px; 
+    margin-bottom: 10px; 
+}
+.header-ingrediente { 
+    font-weight: bold; 
+    font-size: 0.9rem; 
+    color: var(--cor-texto); 
+    margin-bottom: 5px; 
+}
+.acoes-form {
+    display: flex;
+    flex-direction: column; /* Coloca um embaixo do outro */
+    align-items: center;    /* Centraliza na horizontal */
+    gap: 15px;              /* Espaço entre botão e link */
+    width: 100%;
+}
+.link-esqueci {
+    color: #888;
+    font-size: 0.9rem;
+    text-decoration: none; 
+    font-family: var(--fonte-corpo);
+}
+
+.link-esqueci:hover {
+    color: var(--cor-botao-receita);
+    text-decoration: underline;
+}
+.rodape-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+    font-size: 0.9rem;
+    color: #555;
+}
+.rodape-form a {
+    color: var(--cor-texto);
+    font-weight: bold;
+    text-decoration: none;
+}
+.rodape-form a:hover {
+    color: var(--cor-botao-receita);
+    text-decoration: underline;
+}
+
+/* 6. PÁGINA DE RECEITA) */
+.card-receita-pop {
+    display: grid;
+    grid-template-columns: 45% 55%; 
+    background-color: #fff;
+    border: 3px solid var(--cor-texto);
+    border-radius: 12px;
+    margin-bottom: 50px;
+    position: relative; 
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.15); 
+    overflow: hidden;
+}
+
+.info-lado-esquerdo {
+    padding: 30px;
+    display: flex; flex-direction: column; justify-content: center;
+    z-index: 10; /* Garante que o texto fique ACIMA da foto */
+}
+
+.tag-categoria {
+    display: inline-block;
+    background-color: var(--cor-texto); color: #fff;
+    font-weight: bold; text-transform: uppercase;
+    padding: 6px 12px; font-size: 0.8rem; border-radius: 4px;
+    margin-bottom: 15px; align-self: flex-start;
+}
+
+/* 
+   TÍTULO SOBREPOSTO 
+   Usamos margem negativa para forçar o título a "invadir" a área da foto.
+*/
+.titulo-pop-container h1 {
+    font-family: var(--fonte-receita);
+    font-size: 4rem; line-height: 1;
+    color: #fff; background-color: var(--cor-botao-receita); 
+    padding: 10px 20px;
+    text-shadow: 3px 3px 0px var(--cor-texto); 
+    margin-right: -80px; /* Sobreposição */
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.15);
+    transform: rotate(-1.5deg); 
+    margin-top: 0; margin-bottom: 0;
+}
+.meta-dados {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px; }
+.custo-box { 
+    font-size: 1.2rem; 
+    color:var(--cor-texto); 
+    font-family: var(--fonte-corpo); 
+}
+.estrelas-pop {
+    color: var(--cor-botao-receita); 
+    font-size: 1.3rem; 
+}
+.intro-texto { 
+    margin-top: 20px; 
+    font-family: var(--fonte-corpo); 
+    line-height: 1.6; color: #555; 
+    font-size: 1.1rem; 
+}
+/* Foto do Banner */
+.foto-pop {
+    position: relative; height: 100%; min-height: 450px;
+    border-left: 3px solid var(--cor-texto); z-index: 1; 
+}
+.foto-pop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+
+/*LISTAS DE INGREDIENTES E PREPARO */
+.secao-lista {
+    border: 3px solid var(--cor-texto);
+    border-radius: 12px; overflow: hidden;
+    margin-bottom: 40px;
+}
+.titulo-faixa {
+    background-color: var(--cor-botao-receita); 
+    color: var(--cor-texto);
+    font-family: var(--fonte-receita); 
+    font-size: 2.8rem;
+    margin: 0;
+    padding: 10px 20px; 
+    text-align: center; 
+    border-bottom: 3px solid var(--cor-texto);
+}
+
+.fundo-ingredientes { background-color: #d6e4c8; }
+.fundo-preparo { background-color: #fff; }
+
+/* Ingredientes com Checkbox Riscado */
+.lista-checkbox {
+    list-style: none;
+    padding: 25px 40px;
+    margin: 0; }
+.lista-checkbox li {
+    margin-bottom: 15px;
+    display: flex; align-items:
+    center; gap: 15px;
+}
+
+/* Checkbox Customizado */
+.lista-checkbox input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--cor-texto);
+    background-color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+    flex-shrink: 0;
+    position: relative;
+}
+.lista-checkbox input[type="checkbox"]:checked { background-color: var(--cor-texto); }
+.lista-checkbox input[type="checkbox"]:checked::after {
+    content: '✔';
+    color: #fff;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+}
+.lista-checkbox label {
+    font-size: 1.2rem;
+     cursor: pointer;
+     font-family: var(--fonte-corpo);
+    }
+.lista-checkbox input:checked + label {
+    text-decoration: line-through;
+    color: #888;
+    opacity: 0.7; 
+}
+/* Modo de Preparo (Lista Numerada Amarela) */
+.lista-numerada {
+    list-style: none;
+    counter-reset: contador-passos;
+    padding: 30px 40px;
+    margin: 0;
+}
+.lista-numerada li {
+    position: relative;
+    padding-left: 65px;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    font-family: var(--fonte-corpo);
+}
+.lista-numerada li::before {
+    counter-increment: contador-passos;
+    content: counter(contador-passos);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 45px;
+    height: 45px;
+    background-color: var(--cor-botao-receita);
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-texto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fonte-receita);
+    font-size: 1.8rem;
+    font-weight: bold;
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+}
+
+.video-container {
+    background-color: var(--cor-botao-login);
+    padding: 30px; border-bottom:
+    3px solid var(--cor-texto);
+    display: flex;
+    justify-content: center;
+}
+.video-container iframe {
+    width: 100%;
+    max-width: 700px;
+    aspect-ratio: 16 / 9;
+    border: 3px solid var(--cor-texto);
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+}
+
+/*  RODAPÉ DO CARD DE RECEITA (SHARE + AVALIAÇÃO) */
+.rodape-receita-card {
+    margin-top: 40px;
+    padding: 30px;
+    background-color: var(--cor-fundo-header);
+    border: 3px solid var(--cor-texto);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.rodape-receita-card h3 {
+    font-family: var(--fonte-receita);
+    font-size: 1.8rem;
+    margin: 0 0 10px 0;
+    color: var(--cor-texto);
+}
+
+.botoes-share { 
+    display: flex;
+    gap: 10px;
+}
+.btn-share {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+.btn-share:hover { 
+    transform: scale(1.1);
+}
+.whatsapp {background-color: #25D366; } 
+.facebook {background-color: #1877F2; }
+.twitter  {background-color: #1DA1F2; }
+
+/* 
+   COMPLEXIDADE 3: ESTRELAS INTERATIVAS CSS-ONLY
+   Usamos 'flex-direction: row-reverse' para que o hover em uma estrela
+   afete as anteriores (que no HTML estão depois).
+*/
+.estrelas-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+.estrelas-input input { display: none; }
+
+.estrelas-input label {
+    font-size: 2rem;
+    color: #ccc;
+    cursor:pointer;
+    transition: color 0.2s;
+    padding: 0 5px;
+}
+.estrelas-input label:hover, .estrelas-input label:hover ~ label { color: var(--cor-botao-receita); }
+.estrelas-input input:checked ~ label { color: #d4a63e; }
+
+
+/* CATEGORIAS E POLAROIDS */
+.header-categoria {
+    text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px dashed #ccc;
+}
+.header-categoria h1 { font-family: var(--fonte-receita); font-size: 3.5rem; }
+
+.grade-receitas {
+    display: grid; gap: 40px; padding: 20px 0;
+    grid-template-columns: 1fr; /* Padrão Mobile: 1 coluna */
+}
+
+/* O EFEITO POLAROID
+   Uso de 'transform: rotate' e 'clip-path' para simular a fita adesiva. */
+.card-polaroid {
+    position: relative;
+    transition: transform 0.3s; }
+.card-polaroid:hover {
+    transform: translateY(-10px) rotate(1deg);
+    z-index: 2; }
+.card-polaroid a {
+    text-decoration: none;
+    display: block;
+}
+.foto-moldura {
+    margin: 0;
+    border: 3px solid var(--cor-texto);
+    background-color: #fff;
+    padding: 10px 10px 50px 10px;
+    border-radius: 5px;
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+    transform: rotate(-1deg);
+    transition: box-shadow 0.3s;
+}
+.card-polaroid:hover .foto-moldura { box-shadow: 10px 10px 0px rgba(0,0,0,0.2); }
+.foto-moldura img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #eee; 
+}
+.fita-titulo {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    background-color: var(--cor-botao-receita);
+    color: var(--cor-texto);
+    font-family: var(--fonte-receita);
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 5px 20px;
+    white-space: nowrap;
+    box-shadow: 2px 2px 3px rgba(0,0,0,0.2); z-index: 10;
+    clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+}
+.info-polaroid {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--fonte-receita);
+    font-size: 1.2rem;
+    color: #555;
+    z-index: 5;
+}
+
+
+/* HOME PAGE (HERO E LAYOUT) */
+.hero-flyer {
+    background-color: var(--cor-texto);
+    border-radius: 12px; overflow: hidden;
+    margin-bottom: 50px;
+    display: flex;
+    position: relative;
+    min-height: 400px;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.15);
+    border: 3px solid var(--cor-texto);
+}
+.flyer-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; 
+    z-index: 10;
+}
+.flyer-content .titulo-pop-container h1 {
+    font-size: 4.5rem;
+    margin-right: -100px;
+    margin-bottom: 20px; }
+.flyer-content p {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    max-width: 80%; }
+.flyer-img {
+    flex: 1.2;
+    position: relative;
+    border-left: 3px solid #fff; }
+.flyer-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.home-grid-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 40px;
+}
+.titulo-secao-home {
+    border-left: 5px solid var(--cor-botao-receita);
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+.secao-home {
+    margin-bottom: 50px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 30px;
+}
+
+/* Tabelas e Sidebar */
+.coluna-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.sidebar-box {
+    background-color: #fff;
+    border: 2px solid var(--cor-texto);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+}
+.sidebar-box h3 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--cor-botao-receita);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.tabela-ranking, .tabela-usuarios { 
+    width: 100%; 
+    border-collapse: collapse; }
+.tabela-ranking th { 
+    text-align: left; 
+    background-color: var(--cor-texto); 
+    color: #fff; 
+    padding: 8px; 
+}
+.tabela-ranking td, .tabela-usuarios td { 
+    border-bottom: 1px solid #eee;
+    padding: 10px 5px;
+}
+.tabela-ranking a, .tabela-usuarios a{
+    text-decoration: none;
+    color: var(--cor-texto);
+    transition: color 0.3s;
+}
+.tabela-ranking a:hover, .tabela-usuarios a:hover {
+    color: var(--cor-botao-receita);
+    text-decoration: underline;
+}
+.user-avatar { 
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--cor-botao-receita);
+}
+.destaque-extra { 
+    text-align: center; 
+    background-color: var(--cor-fundo-header);
+}
+
+
+/* MAPA DO SITE E SOBRE NÓS */
+.sitemap-box { text-align: left; }
+.sitemap-head h1 { text-align: center;
+    border-bottom: 2px dashed #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px; }
+.sitemap-content h3 {
+    font-family: var(--fonte-receita);
+    font-size: 2rem;
+    color: var(--cor-botao-receita);
+    margin-top: 30px;
+    border-bottom: 1px solid #eee;
+}
+.sitemap-list { 
+    list-style: none;    
+    padding: 0;
+}
+.sitemap-list li { margin-bottom: 10px; }
+
+details {
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    padding: 10px;
+    transition: background 0.3s; }
+details:hover { background-color: #f0f0f0; }
+summary {
+    font-weight: bold; color: var(--cor-texto); cursor: pointer; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center;
+}
+summary::after {
+    content: '+';
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--cor-botao-receita);
+}
+details[open] summary::after {
+    content: '-';
+}
+details p {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #666;
+    border-top: 1px dashed #ccc;
+    padding-top: 10px
+}
+
+/* Modificador para Card Invertido (Sobre Nós) */
+.card-invertido {
+    grid-template-columns: 50% 50%;
+    min-height: 500px; }
+.card-invertido .foto-pop { 
+    border-left: none;
+    border-right: 3px solid var(--cor-texto);
+}
+
+
+/* RODAPÉ (FOOTER) */
+footer {
+    background-color: var(--cor-fundo-footer);
+    color: var(--cor-texto-footer);
+    padding: 20px 0; margin-top: auto;
+    text-align: center;
+}
+.footer-content { 
+    display: flex;    
+    flex-direction: column; 
+    align-items: center;
+    gap: 10px;
+}
+.menu-footer a { 
+    color: var(--cor-texto-footer);
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.9rem;
+}
+.menu-footer a:hover { 
+    text-decoration: underline;
+    color: var(--cor-botao-receita); 
+}
+
+
+/* RESPONSIVIDADE E MEDIA QUERIES */
+
+/* TABLET E DESKTOP (Grid de 2 Colunas) */
+@media (min-width: 768px) {
+    .grade-receitas {
+        grid-template-columns: 1fr 1fr; /* Força 2 colunas */
+        max-width: 900px; 
+        margin: 0 auto; 
+    }
+}
+
+/* MOBILE E TELAS PEQUENAS (Tudo vira 1 Coluna) */
+@media (max-width: 900px) {
+    /* O site ocupa 100% da tela no celular */
+    body { width: 100%; margin: 0; box-shadow: none; }
+    
+    header { 
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px; }
+    .menu-principal ul { 
+        gap: 15px; 
+        flex-wrap: wrap; 
+        justify-content: center; 
+    }    
+    /* Quebra o Layout da Home */
+    .home-grid-layout { grid-template-columns: 1fr; }
+    .hero-flyer { flex-direction: column; }
+    .flyer-content .titulo-pop-container h1 { margin-right: 0; font-size: 3rem; }
+    .flyer-img { 
+        height: 250px; 
+        border-left: none; 
+        border-top: 3px solid #fff; 
+    }
+    /* Quebra o Card de Receita */
+    .card-receita-pop { 
+        grid-template-columns: 1fr; 
+        height: auto; 
+    }
+    .titulo-pop-container h1 { 
+        margin-right: 0; 
+        font-size: 2.5rem;
+    }
+    .foto-pop { 
+        height: 250px;
+        min-height: 250px; 
+        border-left: none; 
+        border-top: 3px solid var(--cor-texto); 
+        order: -1; 
+    }
+    
+    /* Quebra o Sobre Nós */
+    .card-invertido { 
+        grid-template-columns: 1fr;
+        display: flex; 
+        flex-direction: column; }
+    .card-invertido .foto-pop { 
+        height: 300px; 
+        order: -1; 
+        border-right: none; 
+        border-bottom: 3px solid var(--cor-texto); }
+    
+    .rodape-receita-card { 
+        flex-direction: column;
+        text-align: center; }
+    .estrelas-input { justify-content: center; }
+}
+
+/* IMPRESSÃO */
+@media print {
+    header, footer, .botoes-sociais, .acoes-header { display: none; }
+    body { background-color: white; color: black; width: 100%; margin: 0; box-shadow: none; }
+    .card-receita-pop, .secao-lista, .sidebar-box { border: 1px solid #000; box-shadow: none; }
+    a { color: black; text-decoration: none; }
+}
